@@ -5,8 +5,12 @@ export default function App({ lang }: { lang: Language }) {
   const it = lang === "it";
   const l = it ? 0 : 1;
   const t = (italian: string, english: string) => (it ? italian : english);
-  const linked = (label: string, url: string) => (
-    <a className="text-link" href={url}>
+  const linked = (label: string, url: string, project?: string) => (
+    <a
+      className="text-link"
+      href={url}
+      aria-label={project ? `${label} · ${project}` : undefined}
+    >
       {label} <span className="out-arrow" aria-hidden="true" />
     </a>
   );
@@ -18,10 +22,14 @@ export default function App({ lang }: { lang: Language }) {
       </a>
       <header id="home">
         <div className="wrap mast">
-          <a className="brand" href="#home" aria-label="gm · Giuseppe Maglione">
-            <span className="monogram" aria-hidden="true">
-              gm
-            </span>
+          <a className="brand" href="#home">
+            <img
+              className="monogram"
+              src="/touch-icon.png"
+              width="36"
+              height="36"
+              alt=""
+            />
             <span>Giuseppe Maglione</span>
           </a>
           <nav aria-label={t("Navigazione principale", "Main navigation")}>
@@ -149,8 +157,8 @@ export default function App({ lang }: { lang: Language }) {
                     <p>{p.body[l]}</p>
                     <small>{p.tech}</small>
                     <div className="links">
-                      {linked(p.action[l], p.proof)}
-                      {linked(t("Codice", "Source"), p.repo)}
+                      {linked(p.action[l], p.proof, p.title)}
+                      {linked(t("Codice", "Source"), p.repo, p.title)}
                     </div>
                   </div>
                 </article>

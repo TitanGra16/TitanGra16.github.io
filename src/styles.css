@@ -77,15 +77,8 @@ footer,
   letter-spacing: -0.03em;
 }
 .monogram {
-  display: grid;
-  place-items: center;
   width: 36px;
   height: 36px;
-  background: var(--ink);
-  color: var(--paper);
-  font: bold 16px var(--mono);
-  letter-spacing: -0.14em;
-  padding-right: 0.11em;
   border-radius: 6px;
 }
 nav {
