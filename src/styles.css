@@ -465,14 +465,25 @@ footer {
   position: relative;
   width: 90%;
 }
-.study:has(input[value="plan"]:checked) .model img {
+.study:not([data-projection]):has(input[value="plan"]:checked) .model img {
   opacity: 0;
 }
-.study:has(input[value="plan"]:checked) .model::after {
+.study:not([data-projection]):has(input[value="plan"]:checked) .model::after {
   content: "";
   position: absolute;
   inset: 0;
   background: url("/studies/plan.webp") center / contain no-repeat;
+}
+.plan-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.study[data-projection="plan"] .model img:first-child {
+  opacity: 0;
+}
+.study[data-projection="plan"] .plan-layer {
+  opacity: 1;
 }
 .register {
   position: absolute;
@@ -583,6 +594,7 @@ figcaption {
   transform: translateY(12px);
 }
 .tables i {
+  transform-origin: left center;
   position: relative;
 }
 .tables i::before,
@@ -618,13 +630,36 @@ figcaption {
   html {
     scroll-behavior: smooth;
   }
+  .paper {
+    perspective: 700px;
+  }
+  .study[data-projection] .model {
+    transition: rotate 0.18s ease-out;
+  }
+  .study[data-projection] .model img {
+    transition:
+      opacity 0.42s ease-in-out,
+      transform 0.52s cubic-bezier(0.2, 0.75, 0.25, 1);
+  }
+  .study[data-projection="plan"] .model img:first-child {
+    transform: rotate(-6deg) scale(0.96);
+  }
+  .study[data-projection="oblique"] .plan-layer {
+    transform: rotate(6deg) scale(0.96);
+  }
+  @starting-style {
+    .study[data-projection="plan"] .plan-layer {
+      opacity: 0;
+      transform: rotate(6deg) scale(0.96);
+    }
+  }
   .model {
     animation: settle 0.65s ease-out both;
   }
   .intro .kicker {
     animation: slide-in 0.4s ease-out both;
   }
-  .study:has(input[value="plan"]:checked) .model::after {
+  .study:not([data-projection]):has(input[value="plan"]:checked) .model::after {
     animation: settle 0.28s ease-out;
   }
   .text-link span,
