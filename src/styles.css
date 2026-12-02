@@ -103,3 +103,74 @@ footer { justify-content: space-between; gap: 1rem; padding-block: 1.3rem; font:
   .terminal-window { font-size: .73rem; width: min(85%, 330px) }
   .tables { font-size: .74rem }
 }
+
+/* The two projections are illustrations of the same model. The alternative
+   image is requested only after the visitor selects the plan view. */
+.paper {
+  isolation: isolate;
+  aspect-ratio: 1.48;
+  display: grid;
+  place-items: center;
+  background-color: #efeee7;
+  background-image: linear-gradient(#bbb9a933 1px, transparent 1px), linear-gradient(90deg, #bbb9a933 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: center;
+  border: 1px solid #d5d3c8;
+}
+.model { position: relative; width: 90% }
+.study:has(input[value="plan"]:checked) .model img { opacity: 0 }
+.study:has(input[value="plan"]:checked) .model::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/studies/plan.webp") center / contain no-repeat;
+}
+.register { position: absolute; inset-inline: .75rem; height: 10px }
+.register.top { top: .75rem }
+.register.bottom { bottom: .75rem }
+.register::before, .register::after {
+  content: "";
+  position: absolute;
+  height: 100%; width: 10px;
+  background: linear-gradient(#747969, #747969) center / 100% 1px no-repeat, linear-gradient(#747969, #747969) center / 1px 100% no-repeat;
+}
+.register::after { right: 0 }
+figcaption { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding-top: .5rem }
+.caption-title { letter-spacing: .065em; text-transform: uppercase; font-weight: 600 }
+.views { display: flex; gap: .2rem; border: 0; padding: 0; margin: 0; min-width: 0 }
+.views label { position: relative; display: flex; cursor: pointer; align-items: center; min-height: 36px }
+.views label span { border: 1px solid var(--line); padding: .25rem .55rem; border-radius: 3px }
+.visually-hidden, .views input { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0 }
+.views input:checked + span { background: var(--ink); color: var(--paper); border-color: var(--ink) }
+.views input:focus-visible + span { outline: 3px solid #12639c; outline-offset: 3px }
+.availability { display: flex; gap: .5rem; align-items: center; margin-top: 1.2rem; color: var(--body); font: .76rem/1.5 var(--mono) }
+.availability i { width: .45rem; height: .45rem; border-radius: 50%; background: #53744d; flex: none }
+.terminal { background-image: radial-gradient(#8b958c42 .7px, transparent 1px); background-size: 10px 10px }
+.schema { background-image: linear-gradient(#77877829 1px,transparent 1px), linear-gradient(90deg,#77877829 1px,transparent 1px); background-size: 18px 18px }
+.tables div:first-child { transform: translateY(-12px) }
+.tables div:last-child { transform: translateY(12px) }
+.tables i { position: relative }
+.tables i::before, .tables i::after { content: ""; position: absolute; width: 5px; height: 5px; background: #445c45; border-radius: 50%; top: -3.5px }
+.tables i::before { left: 0 }
+.tables i::after { right: 0 }
+@media (hover: hover) {
+  nav a:hover, footer a:hover, .text-link:hover { color: var(--accent) }
+  #contact a:hover { color: #ffb387 }
+  .button:hover { background: #87381f }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth }
+  .model { animation: settle .65s ease-out both }
+  .intro .kicker { animation: slide-in .4s ease-out both }
+  .study:has(input[value="plan"]:checked) .model::after { animation: settle .28s ease-out }
+  .text-link span, .button span { transition: transform .18s ease-out }
+  .button { transition: background-color .18s }
+  .terminal-window, .tables { transition: transform .25s ease-out }
+  @media (hover: hover) {
+    .text-link:hover span { transform: translate(2px, -2px) }
+    .button:hover span { transform: translateY(3px) }
+    .featured:hover .terminal-window, .featured:hover .tables { transform: translateY(-4px) }
+  }
+  @keyframes settle { from { transform: translateY(7px) rotate(-2deg) scale(.98) } }
+  @keyframes slide-in { from { transform: translateX(-6px) } }
+}

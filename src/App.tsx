@@ -25,6 +25,7 @@ export default function App({ lang }: { lang: Language }) {
           <h1 id="name">Giuseppe<br/>Maglione<span>.</span></h1>
           <p className="lede">{t("Studio Informatica all’Università dell’Aquila. Mi interessano il backend, i database relazionali e gli strumenti che semplificano il lavoro di chi scrive codice.", "I study Computer Science at the University of L’Aquila. I’m interested in backend development, relational databases and tools that make developers’ work easier.")}</p>
           <div className="actions"><a className="button" href="#projects">{t("Esplora i progetti", "Explore my work")} <span aria-hidden="true">↓</span></a>{linked("GitHub",profile)}</div>
+          <p className="availability"><i aria-hidden="true"/>{t("Disponibile per tirocini e ruoli junior", "Open to internships and junior roles")}</p>
         </div>
         <Study lang={lang}/>
       </section>
