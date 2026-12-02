@@ -1,369 +1,236 @@
-import { useEffect } from "react";
-import Navbar from "./components/Navbar";
-import TitanGraIntro from "./components/TitanGraIntro";
+import { email, linkedin, profile, projects, type Language } from "./content";
+import Study from "./components/Study";
 
-const capabilities = [
-  {
-    number: "01",
-    title: "Systems & foundations",
-    description:
-      "C and C++ are where I sharpen my understanding of memory, algorithms, data structures, and the mechanics beneath software.",
-    stack: "C · C++ · Algorithms"
-  },
-  {
-    number: "02",
-    title: "Application logic",
-    description:
-      "I use Java to turn requirements into modular programs, with deliberate state management, clear structure, and reliable behavior.",
-    stack: "Java · OOP · Architecture"
-  },
-  {
-    number: "03",
-    title: "Web experiences",
-    description:
-      "From PHP and SQL to React and TypeScript, I build responsive interfaces around concrete, useful flows.",
-    stack: "React · TypeScript · PHP · SQL"
-  },
-  {
-    number: "04",
-    title: "Linux & networks",
-    description:
-      "I explore Linux environments, protocols, and traffic analysis to understand what happens beyond the interface.",
-    stack: "Linux · Kali · Wireshark"
-  }
-];
-
-const projects = [
-  {
-    number: "01",
-    status: "PWA · Featured",
-    title: "PS3 Home Button Helper",
-    description:
-      "A lightweight web app that lets a phone, tablet, or computer send the PS/Home command to a compatible PlayStation 3 over the local network.",
-    tags: ["JavaScript", "PWA", "Local network", "PS3"],
-    repo: "https://github.com/TitanGra16/ps3-home-button-helper",
-    live: "https://titangra16.github.io/ps3-home-button-helper/",
-    visual: "signal"
-  },
-  {
-    number: "02",
-    status: "Java",
-    title: "Tic-Tac-Toe",
-    description:
-      "A terminal game with Player vs Player and Player vs Computer modes, built around clean game-state logic and a focused console experience.",
-    tags: ["Java", "OOP", "Game logic", "Console"],
-    repo: "https://github.com/TitanGra16/Tic-Tac-Toe-Java",
-    visual: "grid"
-  },
-  {
-    number: "03",
-    status: "PHP",
-    title: "Order Simulation",
-    description:
-      "A web platform for assembling a custom order through a complete, structured user flow powered by PHP application logic.",
-    tags: ["PHP", "Forms", "Web", "Order flow"],
-    repo: "https://github.com/TitanGra16/Simulazione_Ordine",
-    visual: "stack"
-  },
-  {
-    number: "04",
-    status: "React · TypeScript",
-    title: "TitanGra Portfolio",
-    description:
-      "This evolving digital home: an interactive, accessible portfolio with a fluid canvas environment and automated GitHub Pages delivery.",
-    tags: ["React", "TypeScript", "Canvas", "Vite"],
-    repo: "https://github.com/TitanGra16/TitanGra16.github.io",
-    live: "https://titangra16.github.io/",
-    visual: "orbit"
-  }
-];
-
-const tools = [
-  "C",
-  "C++",
-  "Java",
-  "PHP",
-  "SQL",
-  "JavaScript",
-  "TypeScript",
-  "React",
-  "Python",
-  "Linux",
-  "Kali Linux",
-  "Wireshark",
-  "Git"
-];
-
-const principles = [
-  {
-    step: "01",
-    title: "Understand",
-    description:
-      "I break the problem down and study the system before choosing the implementation."
-  },
-  {
-    step: "02",
-    title: "Build",
-    description:
-      "I prototype the smallest useful version, then give the code a clear, maintainable structure."
-  },
-  {
-    step: "03",
-    title: "Refine",
-    description:
-      "I test the details, improve the experience, and publish what is ready to keep learning in public."
-  }
-];
-
-export default function App() {
-  useEffect(() => {
-    const revealElements = Array.from(
-      document.querySelectorAll<HTMLElement>(".reveal-block")
-    );
-
-    if (!("IntersectionObserver" in window)) {
-      revealElements.forEach((element) => element.classList.add("is-visible"));
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) {
-            return;
-          }
-
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        });
-      },
-      {
-        rootMargin: "0px 0px -6% 0px",
-        threshold: 0.06
-      }
-    );
-
-    revealElements.forEach((element) => observer.observe(element));
-
-    return () => observer.disconnect();
-  }, []);
+export default function App({ lang }: { lang: Language }) {
+  const it = lang === "it";
+  const l = it ? 0 : 1;
+  const t = (italian: string, english: string) => (it ? italian : english);
+  const linked = (label: string, url: string, project?: string) => (
+    <a
+      className="text-link"
+      href={url}
+      aria-label={project ? `${label} · ${project}` : undefined}
+    >
+      {label} <span className="out-arrow" aria-hidden="true" />
+    </a>
+  );
 
   return (
-    <div className="app-shell">
-      <a className="skip-link" href="#main-content">
-        Skip to content
+    <>
+      <a className="skip" href="#main-content">
+        {t("Vai al contenuto", "Skip to content")}
       </a>
-
-      <Navbar />
-
-      <main id="main-content">
-        <TitanGraIntro />
-
-        <section id="about" className="section section--about">
-          <div className="section__inner">
-            <div className="section-heading reveal-block">
-              <p className="eyebrow">
-                <span>01</span> About
+      <header id="home">
+        <div className="wrap mast">
+          <a className="brand" href="#home">
+            <img
+              className="monogram"
+              src="/touch-icon.png"
+              width="36"
+              height="36"
+              alt=""
+            />
+            <span>Giuseppe Maglione</span>
+          </a>
+          <nav aria-label={t("Navigazione principale", "Main navigation")}>
+            <a href="#projects">{t("Progetti", "Work")}</a>
+            <a href="#about">{t("Profilo", "About")}</a>
+            <a href="#contact">{t("Contatti", "Contact")}</a>
+          </nav>
+          <div className="language" aria-label={t("Lingua", "Language")}>
+            <a
+              aria-current={it ? "page" : undefined}
+              href="/"
+              hrefLang="it"
+              lang="it"
+              aria-label="IT · Italiano"
+            >
+              IT
+            </a>
+            <span aria-hidden="true">/</span>
+            <a
+              aria-current={it ? undefined : "page"}
+              href="/en/"
+              hrefLang="en"
+              lang="en"
+              aria-label="EN · English"
+            >
+              EN
+            </a>
+          </div>
+        </div>
+      </header>
+      <main id="main-content" tabIndex={-1}>
+        <section className="wrap hero" aria-labelledby="name">
+          <div className="intro">
+            <p className="kicker">
+              <i aria-hidden="true" />{" "}
+              {t("Portfolio personale", "Personal portfolio")}
+            </p>
+            <h1 id="name">
+              Giuseppe
+              <br />
+              Maglione<span>.</span>
+            </h1>
+            <p className="lede">
+              {t(
+                "Studio Informatica all’Università dell’Aquila. Mi interessano il backend, i database relazionali e gli strumenti che semplificano il lavoro di chi scrive codice.",
+                "I study Computer Science at the University of L’Aquila. I’m interested in backend development, relational databases and tools that make developers’ work easier.",
+              )}
+            </p>
+            <div className="actions">
+              <a className="button" href="#projects">
+                {t("Esplora i progetti", "Explore my work")}{" "}
+                <span aria-hidden="true">↓</span>
+              </a>
+              {linked("GitHub", profile)}
+            </div>
+            <p className="availability">
+              <i aria-hidden="true" />
+              {t(
+                "Disponibile per tirocini e ruoli junior",
+                "Open to internships and junior roles",
+              )}
+            </p>
+          </div>
+          <Study lang={lang} />
+        </section>
+        <section id="projects" className="work">
+          <div className="wrap">
+            <div className="section-head">
+              <h2>
+                {t("Progetti selezionati", "Selected work")}
+                <em>.</em>
+              </h2>
+              {linked(
+                t("Tutti su GitHub", "All on GitHub"),
+                profile + "?tab=repositories",
+              )}
+            </div>
+            <div className="projects">
+              {projects.map((p, i) => (
+                <article
+                  key={p.title}
+                  className={i < 2 ? "featured" : "compact"}
+                >
+                  {i < 2 && (
+                    <div
+                      className={"preview " + (i === 0 ? "terminal" : "schema")}
+                      aria-hidden="true"
+                    >
+                      {i === 0 ? (
+                        <div className="terminal-window">
+                          <div className="window-title">
+                            <b>›_</b> har-privacy-check
+                          </div>
+                          <code>$ npm run check:index</code>
+                          <div className="terminal-row">
+                            <span>synthetic fixture</span>
+                            <strong>2 findings</strong>
+                          </div>
+                          <div className="terminal-row">
+                            <span>clean fixture</span>
+                            <strong>✓ passed</strong>
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="tables">
+                          <div>
+                            <b>ORDINE</b>
+                            <span>id_ordine</span>
+                          </div>
+                          <i />
+                          <div>
+                            <b>RIGA_ORDINE</b>
+                            <span>id_ordine</span>
+                            <span>
+                              {t("prezzo applicato", "price charged")}
+                            </span>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                  <div className="project-copy">
+                    <p className="meta">{p.type[l]}</p>
+                    <h3>{p.title}</h3>
+                    <p>{p.body[l]}</p>
+                    <small>{p.tech}</small>
+                    <div className="links">
+                      {linked(p.action[l], p.proof, p.title)}
+                      {linked(t("Codice", "Source"), p.repo, p.title)}
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+        <section className="wrap about" id="about">
+          <div>
+            <p className="kicker">
+              <i /> {t("Profilo", "About")}
+            </p>
+            <h2>
+              {t("Dal corso al codice", "From class to code")}
+              <em>.</em>
+            </h2>
+          </div>
+          <div id="process">
+            <p className="about-lead">
+              {t(
+                "Mi piace partire da una domanda concreta. Come fa un ordine a ricordare il prezzo di ieri? Cosa succede se un pagamento arriva due volte?",
+                "I like starting with a concrete question. How does an order remember yesterday’s price? What happens if a payment arrives twice?",
+              )}
+            </p>
+            <p>
+              {t(
+                "All’università traduco queste domande in schemi, query e test. Nei progetti personali parto spesso da una piccola difficoltà incontrata studiando o programmando, poi costruisco qualcosa che avrei voluto avere a disposizione.",
+                "At university I turn those questions into schemas, queries and tests. My personal projects often start with something I find awkward while studying or coding. Then I build the tool I wish I’d had.",
+              )}
+            </p>
+            <p>
+              {t(
+                "È così che sono nati Simplex Tutor e un piccolo telecomando web per il tasto Home della mia PS3.",
+                "That’s how Simplex Tutor started, as well as a small web remote for the Home button on my PS3.",
+              )}
+            </p>
+            {linked(
+              "PS3 Home Button Helper",
+              "https://titangra16.github.io/ps3-home-button-helper/",
+            )}
+          </div>
+        </section>
+        <section id="contact">
+          <div className="wrap contact">
+            <div>
+              <p className="kicker">
+                <i />
+                {t("Contatti", "Contact")}
               </p>
               <h2>
-                Learning the layers between an idea and a system that works.
+                {t("Scrivimi", "Get in touch")}
+                <em>.</em>
               </h2>
-            </div>
-
-            <div className="about-grid">
-              <div className="about-copy reveal-block">
-                <p className="about-copy__lead">
-                  I am a Computer Science student who likes to move between
-                  levels: from low-level logic to a polished interface, and
-                  from a network packet to the product a person actually uses.
-                </p>
-                <p>
-                  My work grows through university study, personal experiments,
-                  and small practical tools. I care about understanding the
-                  reason behind a solution—not only making it run once.
-                </p>
-                <a className="text-link" href="#projects">
-                  Explore selected work <span aria-hidden="true">↘</span>
-                </a>
-              </div>
-
-              <aside className="profile-card reveal-block" aria-label="Profile summary">
-                <div className="profile-card__mark">
-                  <img src="/logo.png" alt="" />
-                </div>
-                <dl>
-                  <div>
-                    <dt>Current path</dt>
-                    <dd>Computer Science</dd>
-                  </div>
-                  <div>
-                    <dt>Based in</dt>
-                    <dd>Italy</dd>
-                  </div>
-                  <div>
-                    <dt>Main focus</dt>
-                    <dd>Software · Systems · Web</dd>
-                  </div>
-                  <div>
-                    <dt>Mindset</dt>
-                    <dd>Curious by default</dd>
-                  </div>
-                </dl>
-              </aside>
-            </div>
-
-            <div className="capability-grid" aria-label="Areas of focus">
-              {capabilities.map((capability) => (
-                <article className="capability-card reveal-block" key={capability.title}>
-                  <span className="capability-card__number">{capability.number}</span>
-                  <div>
-                    <h3>{capability.title}</h3>
-                    <p>{capability.description}</p>
-                  </div>
-                  <span className="capability-card__stack">{capability.stack}</span>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section id="projects" className="section section--projects">
-          <div className="section__inner">
-            <div className="section-heading section-heading--split reveal-block">
-              <div>
-                <p className="eyebrow">
-                  <span>02</span> Selected work
-                </p>
-                <h2>Projects built to turn learning into something tangible.</h2>
-              </div>
               <p>
-                A focused selection of public work across web development,
-                Java, PHP, local networking, and interface experimentation.
+                {t(
+                  "Cerco un tirocinio o un ruolo junior nello sviluppo software, all’Aquila o da remoto. Mi fa piacere anche confrontarmi su un progetto.",
+                  "I’m looking for an internship or junior software role in L’Aquila or remotely. I’m also happy to exchange ideas about a project.",
+                )}
               </p>
             </div>
-
-            <div className="project-grid">
-              {projects.map((project, index) => (
-                <article
-                  className={`project-card project-card--${project.visual} ${
-                    index === 0 ? "project-card--featured" : ""
-                  } reveal-block`}
-                  key={project.title}
-                >
-                  <div className="project-card__visual" aria-hidden="true">
-                    <span />
-                    <span />
-                    <span />
-                    <span />
-                  </div>
-
-                  <div className="project-card__content">
-                    <div className="project-card__meta">
-                      <span>{project.number}</span>
-                      <span>{project.status}</span>
-                    </div>
-                    <h3>{project.title}</h3>
-                    <p>{project.description}</p>
-                    <div className="tag-list" aria-label={`${project.title} technologies`}>
-                      {project.tags.map((tag) => (
-                        <span key={tag}>{tag}</span>
-                      ))}
-                    </div>
-                    <div className="project-card__links">
-                      {project.live ? (
-                        <a href={project.live} target="_blank" rel="noreferrer">
-                          View live <span aria-hidden="true">↗</span>
-                        </a>
-                      ) : null}
-                      <a href={project.repo} target="_blank" rel="noreferrer">
-                        Source code <span aria-hidden="true">↗</span>
-                      </a>
-                    </div>
-                  </div>
-                </article>
-              ))}
+            <div className="contact-links">
+              {linked(email, "mailto:" + email)}
+              {linked("LinkedIn", linkedin)}
+              {linked("GitHub", profile)}
             </div>
-          </div>
-        </section>
-
-        <section id="process" className="section section--process">
-          <div className="section__inner">
-            <div className="process-layout">
-              <div className="section-heading reveal-block">
-                <p className="eyebrow">
-                  <span>03</span> How I work
-                </p>
-                <h2>A simple loop: understand, build, refine.</h2>
-                <p className="section-heading__lede">
-                  The tools change. The habit of looking closely, building
-                  deliberately, and improving with evidence does not.
-                </p>
-              </div>
-
-              <div className="principle-list">
-                {principles.map((principle) => (
-                  <article className="principle reveal-block" key={principle.step}>
-                    <span>{principle.step}</span>
-                    <div>
-                      <h3>{principle.title}</h3>
-                      <p>{principle.description}</p>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </div>
-
-            <div className="toolbox reveal-block">
-              <div className="toolbox__label">
-                <span>Toolkit</span>
-                <small>Always evolving</small>
-              </div>
-              <div className="toolbox__items" aria-label="Technical toolkit">
-                {tools.map((tool) => (
-                  <span key={tool}>{tool}</span>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="contact" className="section section--contact">
-          <div className="section__inner">
-            <div className="contact-panel reveal-block">
-              <div className="contact-panel__orb" aria-hidden="true" />
-              <p className="eyebrow">
-                <span>04</span> Contact
-              </p>
-              <h2>Have an idea, an opportunity, or simply want to connect?</h2>
-              <p>
-                I am always interested in thoughtful projects, technical
-                conversations, and new things worth learning.
-              </p>
-              <div className="contact-panel__actions">
-                <a className="button button--primary" href="mailto:titangra.dev@gmail.com">
-                  Send me an email <span aria-hidden="true">↗</span>
-                </a>
-                <a
-                  className="button button--ghost"
-                  href="https://github.com/TitanGra16"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  GitHub profile
-                </a>
-              </div>
-            </div>
-
-            <footer className="footer">
-              <a className="footer__brand" href="#home" aria-label="Back to top">
-                TitanGra<span>.</span>
-              </a>
-              <p>Designed and built with curiosity in Italy.</p>
-              <a href="#home">Back to top ↑</a>
-            </footer>
           </div>
         </section>
       </main>
-    </div>
+      <footer className="wrap">
+        <span>Giuseppe Maglione · TitanGra16</span>
+        <a href="#home">{t("Torna su", "Back to top")} ↑</a>
+      </footer>
+    </>
   );
 }

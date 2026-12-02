@@ -1,58 +1,29 @@
-<div align="center">
-
 # Giuseppe Maglione — Portfolio
 
-**Personal Computer Science portfolio**
+[Italiano](https://titangra16.github.io/) · [English](https://titangra16.github.io/en/)
 
-[Live Portfolio](https://titangra16.github.io/) · [Source Code](https://github.com/TitanGra16/TitanGra16.github.io)
+My personal portfolio presents my Computer Science studies at the University of L’Aquila and my work on backend development, relational databases and developer tools. Project entries link to source code, a specific contribution or a working demonstration.
 
-</div>
+## Development
 
-## Purpose
+Use Node.js 22 and install the locked dependencies.
 
-This repository contains my personal portfolio website.
-
-It presents my university path, selected software projects and areas of interest,
-with a strong focus on backend/software development and Computer Science.
-
-## Development note
-
-This portfolio was built with substantial AI assistance, particularly for the
-React/TypeScript implementation and the visual components.
-
-I use it primarily as a personal portfolio and as a way to explore modern frontend
-technologies, rather than as evidence of independent React or TypeScript proficiency.
-
-## Highlights
-
-- Interactive canvas-based hero section
-- Responsive layout
-- Keyboard-friendly navigation
-- Visible focus states
-- Reduced-motion support
-- Automated GitHub Pages deployment
-
-## Tech stack
-
-React · TypeScript · Vite · Canvas API · CSS
-
-## Local development
-
-```bash
-npm install
+```sh
+npm ci
 npm run dev
 ```
 
-Production build:
+Open `/` for Italian or `/en/` for English. To check types, build both pages and preview the production output locally, run:
 
-```bash
+```sh
 npm run build
+npm run preview
 ```
 
-## Deployment
+React and TypeScript define the shared page. Vite renders both language versions to static HTML. Navigation and the two geometry projections work without client-side JavaScript. The CSS respects the operating system’s reduced-motion preference.
 
-The production build is deployed to GitHub Pages through:
+Project descriptions and evidence links live in `src/content.ts`. The two HTML entry points contain localized metadata and social previews. Pushes to `Main` build and publish `dist/` through the existing GitHub Pages workflow.
 
-```text
-.github/workflows/deploy.yml
-```
+## Development note
+
+This portfolio was built with substantial AI assistance, particularly for the React/TypeScript implementation and the visual components. The project entries identify my contributions and link to examples of my work.
