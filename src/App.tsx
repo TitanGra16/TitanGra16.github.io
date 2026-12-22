@@ -105,9 +105,9 @@ export default function App({ lang }: { lang: Language }) {
                 )}
               </p>
               <h1 id="name">
-                Giuseppe
+                <b className="ln">Giuseppe</b>
                 <br />
-                <span>Maglione</span>
+                <span className="ln">Maglione</span>
                 <i aria-hidden="true" />
               </h1>
               <p className="lede">
