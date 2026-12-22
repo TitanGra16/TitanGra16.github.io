@@ -1387,3 +1387,125 @@ figcaption {
     animation: jump 0.25s steps(3);
   }
 }
+
+/* ---- Pixel intro (class set by the inline script in <head>) ---- */
+html.px-intro {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+html.px-intro:not(.px-run) body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--page);
+}
+.px-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+.px-scene {
+  image-rendering: pixelated;
+}
+h1 .ln {
+  display: inline-block;
+  font-weight: 400;
+}
+html.px-intro:not(.px-play) :is(.mast, .availability, .ln, .lede, .actions, .sky, .hotspot, h1 i) {
+  opacity: 0;
+}
+@keyframes px-in {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+}
+@keyframes px-drop {
+  from {
+    opacity: 0;
+    translate: 0 -24px;
+  }
+}
+@keyframes px-type {
+  from {
+    clip-path: inset(-0.2em 100% -0.2em 0);
+  }
+  to {
+    clip-path: inset(-0.2em -0.2em -0.2em 0);
+  }
+}
+@keyframes px-pop {
+  from {
+    opacity: 0;
+    scale: 0;
+  }
+  60% {
+    scale: 1.5;
+  }
+}
+@keyframes px-flash {
+  0%,
+  100% {
+    filter: none;
+  }
+  50% {
+    filter: brightness(1.7);
+  }
+}
+html.px-play .mast {
+  animation: px-drop 0.5s steps(5) 0.1s both;
+}
+html.px-play .availability {
+  animation: px-in 0.45s steps(5) 0.3s both;
+}
+html.px-play .availability .heart {
+  animation: px-pop 0.5s steps(5) 0.6s both;
+}
+html.px-play h1 .ln {
+  animation: px-type 0.55s steps(9) 0.5s both;
+}
+html.px-play h1 span.ln {
+  animation-delay: 1s;
+}
+html.px-play h1 i {
+  animation:
+    px-in 0.01s steps(1) 1.5s both,
+    blink 1.45s steps(1) 1.5s infinite;
+}
+html.px-play .lede {
+  animation: px-in 0.5s steps(5) 1.15s both;
+}
+html.px-play .actions {
+  animation: px-in 0.5s steps(5) 1.3s both;
+}
+html.px-play .sky {
+  animation: px-in 0.6s steps(6) 0.9s both;
+}
+html.px-play .hotspot {
+  animation: px-in 0.5s steps(5) 1.6s both;
+}
+html.px-play .sky .star {
+  animation: px-pop 0.6s steps(4) both;
+}
+html.px-play .sky .star:nth-child(1) {
+  animation-delay: 1.1s;
+}
+html.px-play .sky .star:nth-child(2) {
+  animation-delay: 1.3s;
+}
+html.px-play .sky .star:nth-child(3) {
+  animation-delay: 1.5s;
+}
+html.px-play .sky .star:nth-child(4) {
+  animation-delay: 1.7s;
+}
+
+/* Scroll reveals: stepped, so they read as pixels rather than a smooth fade. */
+.reveal-pending {
+  opacity: 0;
+}

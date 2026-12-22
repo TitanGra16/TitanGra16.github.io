@@ -26,6 +26,7 @@ React and TypeScript define the shared page. Vite renders both language versions
 
 - Click or focus the developer and press Enter to cycle through his lines. Tap the moon for a meteor shower or the rose window of Santa Maria di Collemaggio to see the local time in L’Aquila.
 - The speaker enables short Web Audio effects for the current page. Sound starts off.
+- On load, a pixel intro plays (boot screen, ordered-dither pixel dissolve, landscape resolving from coarse blocks, stepped entrance of the hero). Click, key press or scroll skips it. It lives in `src/pixel-intro.ts` and is switched on by an inline script in each HTML head only when motion is allowed.
 - The CSS animations and optional Motion mini effects respect reduced motion. The trefoil in the profile section keeps its native radio controls and loads the plan view on demand.
 
 The interactive scene uses a 2:1 frame. When changing `public/gran-sasso.webp`, keep the buttons in `src/components/Scene.tsx` aligned using percentage positions in `src/styles.css`. The landscape and four project covers are original AI-generated illustrations. Jersey 10 and Space Grotesk are bundled locally via Fontsource. The OFL licenses ship in `public/`.

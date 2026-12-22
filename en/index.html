@@ -44,6 +44,15 @@
     <link rel="icon" type="image/svg+xml" href="/gamepad.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="/touch-icon.png" />
     <link rel="stylesheet" href="/src/styles.css" />
+    <script>
+      // Pixel intro: only when motion is allowed. The timeout is a safety net.
+      (function () {
+        var d = document.documentElement;
+        if (!window.matchMedia || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        d.classList.add("px-intro");
+        setTimeout(function () { d.classList.remove("px-intro", "px-run", "px-play"); }, 8000);
+      })();
+    </script>
   </head>
   <body>
     <!--portfolio-->

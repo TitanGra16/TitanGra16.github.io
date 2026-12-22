@@ -1,4 +1,5 @@
 import { setupScene } from "./scene";
+import { playPixelIntro } from "./pixel-intro";
 
 const menu = document.querySelector<HTMLButtonElement>(".nav-toggle")!;
 const nav = document.querySelector<HTMLElement>("#nav")!;
@@ -29,6 +30,7 @@ window.matchMedia("(max-width: 760px)").addEventListener("change", closeMenu);
 
 const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
 setupScene(preference);
+void playPixelIntro();
 let stopMotion: (() => void) | undefined;
 
 async function syncMotion() {
