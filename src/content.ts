@@ -8,11 +8,11 @@ export const email = "titangra.dev@gmail.com";
 export const projects = [
   {
     title: "HAR Privacy Check",
-    type: ["Strumenti di sviluppo", "Developer tools"],
+    image: "har",
     tech: "TypeScript · Playwright · GitHub Actions",
     body: [
-      "Una registrazione HTTP usata nei test può contenere token o indirizzi email. Ho scritto un controllo che legge la copia preparata per il commit e segnala i campi sensibili senza mostrarne i valori.",
-      "An HTTP recording used in tests can contain tokens or email addresses. I built a check that reads the copy staged for commit and flags sensitive fields without printing their values.",
+      "Ho scritto un controllo che trova email e token nei file HAR prima del commit, senza mostrare i dati sensibili.",
+      "I built a check that flags emails and tokens in staged HAR files without displaying sensitive data.",
     ],
     repo: git + "/har-privacy-check",
     proof: git + "/har-privacy-check-demo/pull/1",
@@ -20,11 +20,11 @@ export const projects = [
   },
   {
     title: "Delivery Database",
-    type: ["Database relazionali", "Relational databases"],
+    image: "delivery",
     tech: "MySQL · SQL · ER modelling",
     body: [
-      "Se cambia il prezzo di un piatto, il totale dei vecchi ordini deve restare corretto. In questo progetto di gruppo ho lavorato sul modello ER, sullo schema MySQL e sulle query che ricostruiscono i totali.",
-      "When a dish changes price, past orders should still add up. In this team project I worked on the ER model, the MySQL schema and the queries that reconstruct order totals.",
+      "Ho progettato con il mio gruppo lo schema MySQL e le query per conservare i prezzi degli ordini anche quando cambia il menù.",
+      "I helped design a MySQL schema and queries that keep past order totals correct even when menu prices change.",
     ],
     repo: git + "/delivery-database-project",
     proof:
@@ -34,11 +34,11 @@ export const projects = [
   },
   {
     title: "FitSlot",
-    type: ["Sviluppo backend", "Backend development"],
+    image: "fitslot",
     tech: "PHP · MySQL · PHPUnit",
     body: [
-      "Gestionale per un centro sportivo, sviluppato in un team universitario di quattro persone. Mi sono occupato della registrazione dei pagamenti e dei test che impediscono di pagare due volte lo stesso abbonamento.",
-      "A sports centre management app built by a university team of four. I worked on recording payments and wrote tests to prevent a membership being paid for twice.",
+      "Con tre colleghi ho sviluppato un gestionale per centri sportivi. Ho curato i pagamenti e i test contro i doppi addebiti.",
+      "Three classmates and I built a sports centre management app. I handled payments and tests to prevent duplicate charges.",
     ],
     repo: git + "/Progetto_Agile",
     proof:
@@ -48,11 +48,11 @@ export const projects = [
   },
   {
     title: "Simplex Tutor",
-    type: ["Ricerca operativa", "Operations research"],
+    image: "simplex",
     tech: "JavaScript · HTML · CSS",
     body: [
-      "Dopo aver risolto a mano gli esercizi sul simplesso, ho costruito uno strumento per seguire ogni pivot con frazioni esatte e vedere sul grafico come si arriva alla soluzione.",
-      "After solving simplex exercises by hand, I built a tool to follow each pivot with exact fractions and see how a two-variable problem reaches its solution on a graph.",
+      "Ho creato uno strumento per seguire il simplesso passo dopo passo, con frazioni esatte e un grafico che mostra ogni pivot.",
+      "I built a tool to explore the simplex method one step at a time, using exact fractions and plotting each pivot.",
     ],
     repo: git + "/simplex-tutor",
     proof: "https://titangra16.github.io/simplex-tutor/",

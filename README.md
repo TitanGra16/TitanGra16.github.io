@@ -20,7 +20,15 @@ npm run build
 npm run preview
 ```
 
-React and TypeScript define the shared page. Vite renders both language versions to static HTML. Navigation and the two geometry projections work without client-side JavaScript. An optional Motion mini module animates the project illustrations when they enter the viewport. The trefoil tilts with the mouse and crossfades between projections once the requested image has decoded. The page skips loading this module when reduced motion is enabled and finishes active animations if the preference changes.
+## The pixel scene
+
+React and TypeScript define the shared page. Vite renders both language versions to static HTML. The navigation, project links and both trefoil projections work without JavaScript.
+
+- Click or focus the developer and press Enter to cycle through his lines. Tap the moon for a meteor shower or the rose window of Santa Maria di Collemaggio to see the local time in L’Aquila.
+- The speaker enables short Web Audio effects for the current page. Sound starts off.
+- The CSS animations and optional Motion mini effects respect reduced motion. The trefoil in the profile section keeps its native radio controls and loads the plan view on demand.
+
+The interactive scene uses a 2:1 frame. When changing `public/gran-sasso.webp`, keep the buttons in `src/components/Scene.tsx` aligned using percentage positions in `src/styles.css`. The landscape and four project covers are original AI-generated illustrations. Jersey 10 and Space Grotesk are bundled locally via Fontsource. The OFL licenses ship in `public/`.
 
 Project descriptions and evidence links live in `src/content.ts`. The two HTML entry points contain localized metadata and social previews. Pushes to `Main` build and publish `dist/` through the existing GitHub Pages workflow.
 
