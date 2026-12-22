@@ -98,7 +98,7 @@ export default function App({ lang }: { lang: Language }) {
           <div className="wrap">
             <div className="intro">
               <p className="availability">
-                <i aria-hidden="true" />
+                <Icon name="heart" />
                 {t(
                   "Disponibile per tirocini e ruoli junior",
                   "Open to internships and junior roles",

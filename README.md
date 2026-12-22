@@ -24,7 +24,7 @@ npm run preview
 
 React and TypeScript define the shared page. Vite renders both language versions to static HTML. The navigation, project links and both trefoil projections work without JavaScript.
 
-- Click or focus the developer and press Enter to cycle through his lines. Try the cat, the clock tower and the moon. The tower reads local time in L’Aquila using the browser’s clock.
+- Click or focus the developer and press Enter to cycle through his lines. Tap the moon for a meteor shower or the rose window of Santa Maria di Collemaggio to see the local time in L’Aquila.
 - The speaker enables short Web Audio effects for the current page. Sound starts off.
 - The CSS animations and optional Motion mini effects respect reduced motion. The trefoil in the profile section keeps its native radio controls and loads the plan view on demand.
 

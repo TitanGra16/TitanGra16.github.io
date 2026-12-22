@@ -1,16 +1,16 @@
 const it = document.documentElement.lang === "it";
 const dialogue = it
   ? [
-      "Il gatto fa le code review.",
+      "Pausa ai Quattro Cantoni?",
       "Hai già toccato la luna?",
-      "Il campanile segna l’ora vera!",
+      "Prova a toccare il rosone!",
       "Un ultimo commit e dormo.",
       "L’ho detto tre commit fa.",
     ]
   : [
-      "My cat reviews my code.",
+      "Coffee at Quattro Cantoni?",
       "Have you tapped the moon?",
-      "The clock tower tells real time!",
+      "Try tapping the rose window!",
       "One last commit, then bed.",
       "I said that three commits ago.",
     ];
@@ -72,8 +72,7 @@ export function setupScene(reduced: MediaQueryList) {
   const status = scene.querySelector<HTMLElement>('[role="status"]')!;
   const sky = scene.querySelector<HTMLElement>(".sky")!;
   const coder = scene.querySelector<HTMLButtonElement>(".coder")!;
-  const cat = scene.querySelector<HTMLButtonElement>(".cat")!;
-  const tower = scene.querySelector<HTMLButtonElement>(".tower")!;
+  const basilica = scene.querySelector<HTMLButtonElement>(".basilica")!;
   const moon = scene.querySelector<HTMLButtonElement>(".moon")!;
   let next = 0;
   let timeout: number;
@@ -95,7 +94,9 @@ export function setupScene(reduced: MediaQueryList) {
     reset();
     active = target;
     active.classList.add("active");
-    status.textContent = line.textContent = message;
+    const caption = document.createElement("span");
+    caption.textContent = status.textContent = message;
+    line.replaceChildren(caption);
     play(notes);
     timeout = window.setTimeout(reset, 4200);
   }
@@ -104,20 +105,13 @@ export function setupScene(reduced: MediaQueryList) {
     respond(coder, dialogue[next], [659, 880]);
     next = (next + 1) % dialogue.length;
   });
-  cat.addEventListener("click", () => {
-    respond(
-      cat,
-      it ? "Miao! PR approvata." : "Meow! PR approved.",
-      [988, 1175, 880],
-    );
-  });
-  tower.addEventListener("click", () => {
+  basilica.addEventListener("click", () => {
     const time = new Intl.DateTimeFormat(it ? "it-IT" : "en-GB", {
       timeZone: "Europe/Rome",
       hour: "2-digit",
       minute: "2-digit",
     }).format(new Date());
-    respond(tower, `L’Aquila · ${time}`, [523, 392, 659]);
+    respond(basilica, `L’Aquila · ${time}`, [523, 392, 659]);
   });
   moon.addEventListener("click", () => {
     respond(

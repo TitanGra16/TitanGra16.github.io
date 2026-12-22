@@ -1,5 +1,4 @@
 import type { Language } from "../content";
-import Icon from "./Icon";
 
 export default function Scene({ lang }: { lang: Language }) {
   const it = lang === "it";
@@ -13,8 +12,8 @@ export default function Scene({ lang }: { lang: Language }) {
         src="/gran-sasso.webp"
         alt={
           it
-            ? "Giuseppe al portatile con un gatto, sopra le luci dell’Aquila e le montagne al crepuscolo."
-            : "Giuseppe and a cat overlooking L’Aquila and the mountains at dusk, laptop open."
+            ? "Giuseppe al portatile davanti alla Basilica di Santa Maria di Collemaggio. Le foglie rosse incorniciano i tetti dell’Aquila e il Gran Sasso al crepuscolo."
+            : "Giuseppe working on his laptop by the Basilica of Santa Maria di Collemaggio, with red maple leaves framing the rooftops of L’Aquila and the Gran Sasso mountains at dusk."
         }
       />
       <div className="sky" aria-hidden="true">
@@ -27,6 +26,8 @@ export default function Scene({ lang }: { lang: Language }) {
         <i className="firefly" />
         <i className="firefly" />
         <i className="meteor" />
+        <i className="leaf" />
+        <i className="leaf" />
       </div>
       <button
         className="hotspot coder"
@@ -43,22 +44,17 @@ export default function Scene({ lang }: { lang: Language }) {
         </span>
       </button>
       <button
-        className="hotspot cat"
-        hidden
-        aria-label={it ? "Accarezza il gatto" : "Pet the cat"}
-      >
-        <Icon name="heart" />
-      </button>
-      <button
         className="hotspot moon"
         hidden
         aria-label={it ? "Fai cadere le stelle" : "Make a meteor shower"}
       />
       <button
-        className="hotspot tower"
+        className="hotspot basilica"
         hidden
         aria-label={
-          it ? "Che ore sono all’Aquila?" : "What time is it in L’Aquila?"
+          it
+            ? "Collemaggio · Mostra l’ora all’Aquila"
+            : "Collemaggio · Show the time in L’Aquila"
         }
       />
       <span className="visually-hidden" role="status" />
