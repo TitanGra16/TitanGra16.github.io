@@ -11,7 +11,7 @@ export default function Study({ lang }: { lang: Language }) {
             src="/studies/oblique.webp"
             width="880"
             height="630"
-            fetchPriority="high"
+            loading="lazy"
             alt={
               it
                 ? "Nodo a trifoglio in tre dimensioni, disegnato con una maglia color rame."
